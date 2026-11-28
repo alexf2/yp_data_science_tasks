@@ -1,0 +1,4 @@
+ repo: https://ds-practicum.gitlab.yandexcloud.net/s15340157/dark-store
+
+Jupyter: https://practicum.yandex.ru/trainer/data-scientist-plus/lesson/c6f26e26-abf4-4a83-ba89-b001bf4c64f7/task/c4a68a76-af12-4777-b69c-2130603c0fd3/?hideTheory=1
+

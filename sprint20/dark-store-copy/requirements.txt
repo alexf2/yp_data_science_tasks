@@ -1,0 +1,28 @@
+# Darkstore: зависимости DAG darkstore_inference (прогноз продаж на CatBoost)
+# Целевая платформа: apache/airflow:2.10.5, Python 3.12
+#
+# Установка вместе с constraints Airflow:
+#
+#   pip install "apache-airflow==2.10.5" -r requirements.txt \
+#     --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt"
+#
+# Пакеты без версий фиксирует constraints-файл, в образе Airflow они уже установлены.
+# ML-пакеты закреплены точно: модель сохранена pickle'ом и загружается
+# только в тех же версиях, в которых обучена (см. desc["versions"] в модели).
+
+# Airflow providers (есть в образе)
+apache-airflow-providers-postgres     # PostgresHook: загрузка sales, stores, features, plan
+apache-airflow-providers-amazon       # S3Hook: загрузка модели из S3
+
+# Данные (есть в образе, версии по constraints)
+SQLAlchemy                            # 1.4.x, как в Airflow 2.10
+psycopg2-binary                       # драйвер PostgreSQL
+pendulum                              # даты в DAG
+boto3                                 # клиент S3
+
+# Модель: версии как в тетради обучения
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.13.1
+scikit-learn==1.5.2
+catboost==1.2.7
